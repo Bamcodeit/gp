@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="greet(); mytimer();">
+    <div id="parent">
+      <div id="top">
+        <h3 id="greeting"></h3>
+
+        
+    <h4 id="demo"></h1> 
+    <h4 id="demo2"></h1>
+      
+
+
+      </div>
+        <div id="calculator" role="application" aria-level="simple calculator">
+            <input type="text" name="display" id="display" aria-label="calculator display" disabled>
+
+            <div id="button" role="group">
+                <!-- <button class="btn fire" onclick="press('7')">7</button> -->
+                <button class="btn fire" onclick="press('7')"> 7<span class="spark"></span></button>
+                 <button class="btn fire" onclick="press('8')"> 8<span class="spark"></span></button>
+                 <button class="btn fire" onclick="press('9')"> 9<span class="spark"></span></button>
+                <!-- <button onclick="press('9')">9</button> -->
+                <button id="op" onclick="press('/')">/</button>
+
+                
+                
+                <!-- <button onclick="press('4')">4</button> -->
+                <button class="btn fire" onclick="press('4')"> 4<span class="spark"></span></button>
+                <button class="btn fire" onclick="press('5')"> 5<span class="spark"></span></button>
+                <button class="btn fire" onclick="press('6')"> 6<span class="spark"></span></button>
+                <!-- <button onclick="press('5')">5</button>
+                <button onclick="press('6')">6</button> -->
+                <button id="op" onclick="press('*')">*</button>
+
+                
+                <!-- <button onclick="press('1')">1</button> -->
+                <button class="btn fire" onclick="press('1')"> 1<span class="spark"></span></button>
+                <button class="btn fire" onclick="press('2')"> 2<span class="spark"></span></button>
+                <button class="btn fire" onclick="press('3')"> 3<span class="spark"></span></button>
+                <!-- <button onclick="press('2')">2</button>
+                <button onclick="press('3')">3</button> -->
+                <button id="op" onclick="press('+')">+</button>
+                
+                <button onclick="bracket()"></button>
+                <button class="btn fire" onclick="press('0')"> 0<span class="spark"></span></button>
+                <!-- <button onclick="press('0')">0</button> -->
+                <button class="btn fire" onclick="press('.')"> .<span class="spark"></span></button>
+                <!-- <button onclick="press('.')">.</button> -->
+                <button id="op" onclick="press('-')">-</button>
+
+                <button id="ac"  onclick="cleardisplay()" >AC</button>
+                
+                <button class="btn fire" onclick="toggleSign()"> ±<span class="spark"></span></button>
+                <!-- <button  onclick="toggleSign()">±</button> -->
+                 <button class="btn fire" onclick="percentage('%')"> %<span class="spark"></span></button>
+                <!-- <button  onclick="percentage('%')">%</button> -->
+                <button id="equ"  onclick="calculate()">=</button>
+            </div>
+
+
+        </div>
+    
+    </div>
+     <script type="text/javascript">
+        function greet() {
+    const greetingElement = document.getElementById('greeting');
+    const date = new Date();
+    const hours = date.getHours();
+    let name = prompt("enter your name")
+
+    if (hours < 12) {
+      document.getElementById("greeting").innerHTML= `Good morning ${name}.`
+        // greetingElement.innerText = 'Good Morning Ay!';
+    } else if (hours < 16) {
+      document.getElementById("greeting").innerHTML= `Good Afternoon ${name}.`
+        // greetingElement.innerText = 'Good Afternoon Ay!';
+    } else {
+      document.getElementById("greeting").innerHTML= `Good Evening ${name}.`
+        // greetingElement.innerText = 'Good Evening Ay!';
+    }
+}
+
+
+        const display = document.getElementById('display');
+
+        display.value='';
+
+
+        function press (value) {
+        
+            const last= display.value[display.value.lenghh -1]
+              if(isOperator(value) && (display.value === '' || isOperator(last))) return;
+      display.value += value;
+
+       function clearDisplay(){ display.value = ''; }
+
+    function isOperator(ch){ return ['+','-','*','/'].includes(ch); }
+             
+
+        }
+
+         function calculate(){
+      if(display.value === '') return;
+      try{
+       
+        if(/[a-zA-Z]/.test(display.value)) { display.value = 'Error'; return; }
+   
+        const result = Function('return (' + display.value + ')')();
+        display.value = String(result);
+      }catch(e){ display.value = 'Error'; }
+
+    }
+   function toggleSign(){
+      if(display.value === '') return;
+      try{
+        const num = Number(display.value);
+        if(!Number.isNaN(num)) { display.value = String(-num); return; }
+     
+        const val = Function('return ('+display.value+')')();
+        display.value = String(-val);
+      }catch(e){ display.value = 'Error'; }
+    }
+
+    function cleardisplay() {
+  document.getElementById("display").value = "";
+}
+function percentage() {
+  let display= document.getElementById("display");
+  display.value= display.value/100;
+
+}
+    document.getElementById("demo2").innerHTML="";
+     setInterval(mytimer, 1000);
+    
+        function mytimer(){
+            let today=new Date();
+            document.getElementById("demo").innerHTML=today.toLocaleTimeString();
+
+       
+        let year=today.getFullYear();
+        let month=today.getMonth() +1;
+        let day=today.getDate();
+        let weekday=today.getDay();
+        let date=today.toLocaleDateString();
+        let date2=today.toDateString();
+        let time=today.toTimeString();
+        let time2=today.toLocaleTimeString();   
+         }  
+
+         document.querySelectorAll('.btn.fire').forEach(btn => {
+  const add = () => btn.classList.add('pressed');
+  const rem = () => btn.classList.remove('pressed');
+
+  // mouse
+  btn.addEventListener('mousedown', add);
+  document.addEventListener('mouseup', rem);
+
+  // touch
+  btn.addEventListener('touchstart', e => { e.preventDefault(); add(); }, {passive:false});
+  document.addEventListener('touchend', rem);
+  // keyboard: space/enter
+  btn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') add(); });
+  btn.addEventListener('keyup',   e => { if (e.key === ' ' || e.key === 'Enter') rem(); });
+});
+        
+    
+
+    </script>
+</body>
+</html>
